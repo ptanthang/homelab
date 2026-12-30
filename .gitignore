@@ -1,0 +1,9 @@
+# Secrets
+credentials.auto.tfvars
+
+# Terraform state and local data
+*.tfstate
+*.tfstate.*
+.terraform/
+crash.log
+crash.*.log

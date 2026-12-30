@@ -1,0 +1,56 @@
+# Copy to terraform.tfvars and adjust. Non-secret values only.
+# Secrets (proxmox_api_token) go in credentials.auto.tfvars.
+
+proxmox_endpoint     = "https://pve.lan:8006/"
+proxmox_insecure     = true
+proxmox_ssh_username = "root"
+# proxmox_ssh_node_address = "192.168.1.10"
+
+node_name          = "pve"
+vm_datastore_id    = "local-lvm"
+files_datastore_id = "local"
+network_bridge     = "vmbr0"
+dns_servers        = ["1.1.1.1", "9.9.9.9"]
+# dns_domain       = "lan"
+
+# image_url      = "https://cloud.debian.org/images/cloud/trixie/latest/debian-13-generic-amd64.raw"
+# image_checksum = "<sha512 from SHA512SUMS>"
+
+# Hostnames: <env>-<role>-<nn>, e.g. lab-runner-01
+env = "lab"
+
+cpu_type        = "host"
+on_boot         = true
+timezone        = "Europe/Berlin"
+package_upgrade = true
+
+ssh_public_keys = [
+  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAEXAMPLEKEYREPLACEME user@laptop",
+]
+
+# Map key = stable identity (state address), do not rename.
+# hostname = <env>-<role>-<nn> (index defaults to 1), username defaults to svc-<role>.
+vms = {
+  runner = { # lab-runner-01, user svc-runner
+    vm_id     = 100
+    role      = "runner"
+    cores     = 1
+    memory    = 2048
+    disk_size = 50
+    ip        = "192.168.1.11/24"
+    gateway   = "192.168.1.1"
+    tags      = ["ci-runner"]
+  }
+  core = { # lab-core-01, user svc-core
+    vm_id     = 101
+    role      = "core"
+    cores     = 2
+    memory    = 4096
+    disk_size = 100
+    ip        = "192.168.1.12/24"
+    gateway   = "192.168.1.1"
+    tags      = ["core-services"]
+    # username = "svc-core"   # optional override
+    # index    = 1            # lab-core-01; use 2 for a second core VM
+  }
+}
